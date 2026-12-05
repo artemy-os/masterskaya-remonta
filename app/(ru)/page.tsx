@@ -66,18 +66,19 @@ const clients = [
 
 
 const currentProjects: { slug: string; category: string; title: string; description: string; image?: string; alt: string; className: string }[] = [
+
+];
+
+const completedProjects: (Omit<(typeof currentProjects)[number], "image"> & { image?: string })[] = [
   {
     slug: "novoe-letovo",
-    category: "В РАБОТЕ",
+    category: "ЗАВЕРШЁН",
     title: "ЖК Новое Летово",
     description: "Капитальный ремонт квартиры 46 м². В галерее — санузел, прихожая и детали отделки.",
     image: "/images/novoe-letovo/7488.webp",
     alt: "Санузел в ЖК Новое Летово",
-    className: "project-in-progress project-with-cover",
+    className: "",
   },
-];
-
-const completedProjects: (Omit<(typeof currentProjects)[number], "image"> & { image?: string })[] = [
   {
     slug: "luna",
     category: "ЗАВЕРШЁН",
@@ -253,6 +254,7 @@ export default function Home() {
             Текущие и завершённые объекты нашей команды.
           </p>
         </div>
+        {currentProjects.length > 0 && (
         <div className="projects-group">
           <h3 className="projects-group-title">В работе</h3>
           <div className="project-grid">
@@ -268,6 +270,7 @@ export default function Home() {
             ))}
           </div>
         </div>
+        )}
 
         <div className="projects-group projects-group-completed">
           <h3 className="projects-group-title">Завершённые</h3>
