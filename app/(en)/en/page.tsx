@@ -102,7 +102,7 @@ const completedProjects: (Omit<(typeof currentProjects)[number], "image"> & { im
     category: "COMPLETED · 09.2025",
     title: "Goga Nikabadze Boutique — Winzavod",
     description: "Refurbishment of the Goga Nikabadze boutique at Winzavod.",
-    image: "/images/goga-nikabadze/interior.jpg",
+    image: "/images/goga-nikabadze/boutique-showroom.webp",
     alt: "Goga Nikabadze boutique interior at Winzavod",
     className: "",
   },

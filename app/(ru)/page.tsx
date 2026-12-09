@@ -102,7 +102,7 @@ const completedProjects: (Omit<(typeof currentProjects)[number], "image"> & { im
     category: "ЗАВЕРШЁН · 09.2025",
     title: "Goga Nikabadze — Бутик, Винзавод",
     description: "Косметический ремонт бутика Goga Nikabadze на Винзаводе.",
-    image: "/images/goga-nikabadze/interior.jpg",
+    image: "/images/goga-nikabadze/boutique-showroom.webp",
     alt: "Интерьер бутика Goga Nikabadze на Винзаводе",
     className: "",
   },
