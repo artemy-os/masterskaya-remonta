@@ -130,7 +130,7 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <img src={assetPath("/images/hero-interior-clean.png")} alt="Современный интерьер гостиной" />
+        <img src={assetPath("/images/hero-interior-clean.webp")} fetchPriority="high" alt="Современный интерьер гостиной" />
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow light">ТОЧНОСТЬ · НАДЁЖНОСТЬ · КОМФОРТ</p>
@@ -206,7 +206,7 @@ export default function Home() {
           <div className="project-grid">
             {currentProjects.map((project) => (
               <a href={assetPath(`/projects/${project.slug}/`)} aria-label={`Подробнее о проекте ${project.title}`} className={`project-card ${project.className ?? ""}`} key={project.title}>
-                {project.image && <img src={assetPath(project.image)} alt={project.alt} />}
+                {project.image && <img src={assetPath(project.image)} loading="lazy" decoding="async" alt={project.alt} />}
                 <div className="project-overlay">
                   <p>{project.category}</p>
                   <h3>{project.title}</h3>
@@ -223,7 +223,7 @@ export default function Home() {
           <div className="project-grid">
             {completedProjects.map((project) => (
               <a href={assetPath(`/projects/${project.slug}/`)} aria-label={`Подробнее о проекте ${project.title}`} className={`project-card ${project.className ?? ""}`} key={project.title}>
-                {project.image && <img src={assetPath(project.image)} alt={project.alt} />}
+                {project.image && <img src={assetPath(project.image)} loading="lazy" decoding="async" alt={project.alt} />}
                 <div className="project-overlay">
                   <p>{project.category}</p>
                   <h3>{project.title}</h3>
