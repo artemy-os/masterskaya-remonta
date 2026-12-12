@@ -422,7 +422,8 @@ h1 {
 
 .work-type-card h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: 28px;
+  overflow-wrap: anywhere;
   line-height: 1.25;
   font-weight: 520;
   letter-spacing: -.02em;
@@ -903,7 +904,7 @@ footer > span {
   }
 
   .work-type-card h3 {
-    font-size: 20px;
+    font-size: clamp(23px, 6.3vw, 26px);
   }
 
   .work-type-card ul {
@@ -1087,14 +1088,14 @@ footer > span {
 .work-detail-nav a[aria-current] { background:#292925; color:white; }
 @media(max-width:760px) { .work-detail-body { padding:40px 22px; } .work-detail-hero,.work-detail-list ul { grid-template-columns:1fr; } .work-type-card.work-type-link { display:block; } .work-type-illustration { margin-top:20px; height:150px; } }
 
-.work-type-card > span,
+.work-type-card > span { font-size: 16px; color: #595953; }
 .work-detail-hero .eyebrow { font-size: 14px; color: #595953; }
+.work-type-card li { font-size: clamp(19px, 4.9vw, 20px); line-height: 1.5; color: #4f4f49; overflow-wrap: anywhere; }
 .work-types-head > p,
-.work-type-card li,
 .work-detail-hero p:not(.eyebrow),
 .work-detail-list > p,
 .work-detail-list li { font-size: 17px; line-height: 1.6; color: #4f4f49; }
-.work-more,
+.work-more { font-size: 19px; font-weight: 600; }
 .work-detail .project-detail-header a:last-child { font-size: 16px; font-weight: 600; }
 .work-brand-icon { display: inline-block; vertical-align: -0.12em; }
 
