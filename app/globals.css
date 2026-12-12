@@ -210,13 +210,16 @@ h1 {
 }
 
 .button-light {
-  background: white;
-  color: var(--ink);
+  background: #f1d69b;
+  color: #171005;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .025em;
 }
 
 .button-light:hover {
-  background: var(--ink);
-  color: white;
+  background: #ffe6b4;
 }
 
 .button-dark {
