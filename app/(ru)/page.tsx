@@ -178,14 +178,10 @@ export default function Home() {
 
       <section className="work-types" id="work-types">
         <div className="work-types-head">
-          <div>
+          <div style={{ gridColumn: "1 / -1" }}>
             <p className="eyebrow">ВИДЫ РАБОТ</p>
-            <h2>Всё необходимое<br />для готового пространства</h2>
+            <h2>Выполняем полный комплекс работ по ремонту и отделке помещений.</h2>
           </div>
-          <p>
-            Выполняем полный комплекс ремонтных работ. Состав фиксируем в смете,
-            а этапы выстраиваем в понятной последовательности.
-          </p>
         </div>
 
         <div className="work-types-grid">
