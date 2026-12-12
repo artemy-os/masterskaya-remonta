@@ -1095,6 +1095,8 @@ footer > span {
 .work-detail-hero p:not(.eyebrow),
 .work-detail-list > p,
 .work-detail-list li { font-size: 17px; line-height: 1.6; color: #4f4f49; }
+.work-detail-list li { font-weight: 600; }
+.work-detail-list > p { font-weight: 500; }
 .work-more { font-size: 19px; font-weight: 600; }
 .work-detail .project-detail-header a:last-child { font-size: 16px; font-weight: 600; }
 .work-brand-icon { display: inline-block; vertical-align: -0.12em; }
