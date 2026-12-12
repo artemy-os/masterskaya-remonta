@@ -13,13 +13,6 @@ function assetPath(path: string) {
   return `${basePath}${path}`;
 }
 
-const processSteps = [
-  ["01", "Обсуждение проекта", "Определяем задачи, объём работ и ваши ожидания."],
-  ["02", "Расчёт", "Фиксируем состав работ и прозрачную смету."],
-  ["03", "Реализация", "Организуем стройку и контролируем каждый этап."],
-  ["04", "Результат", "Сдаём чистое, готовое к жизни пространство."],
-];
-
 const clients = [
   {
     "name": "Authentica",
@@ -130,7 +123,6 @@ export default function Home() {
           <a href="#about" onClick={() => setMenuOpen(false)}>О компании</a>
           <a href="#work-types" onClick={() => setMenuOpen(false)}>Виды работ</a>
           <a href="#projects" onClick={() => setMenuOpen(false)}>Реализация</a>
-          <a href="#process" onClick={() => setMenuOpen(false)}>Процесс</a>
           <a href={assetPath("/news/")}>Журнал</a>
         </nav>
 
@@ -150,7 +142,6 @@ export default function Home() {
           <div className="hero-actions">
             <a className="button button-light" href="#work-types">Наши услуги</a>
             <div className="hero-links">
-              <a className="text-link light-link" href="#process">Как это работает <span>↓</span></a>
               <a className="text-link light-link" href={assetPath("/news/")}>Блог</a>
               <a className="text-link light-link" href="#projects">Проекты</a>
               <a className="text-link light-link" href={assetPath("/contacts/")}>Контакты</a>
@@ -243,22 +234,6 @@ export default function Home() {
           </div>
         </div>
         <p style={{ marginTop: "40px", paddingTop: "28px", borderTop: "1px solid #d7d7d3", maxWidth: "850px", color: "#555", fontSize: "20px", fontWeight: 700, lineHeight: 1.6 }}>Мастерская ремонта непрерывно осуществляет сервисное и техническое обслуживание пространства своих клиентов.</p>
-      </section>
-
-      <section className="section process" id="process">
-        <div className="section-heading">
-          <p className="eyebrow">ПРОЦЕСС</p>
-          <h2>Понятный путь<br />к готовому интерьеру</h2>
-        </div>
-        <div className="process-grid">
-          {processSteps.map(([number, title, text]) => (
-            <article key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">ЖУРНАЛ МАСТЕРСКОЙ</p><JournalTitle level="h2" /></div><a className="news-read" href={assetPath("/news/")}>Все публикации <WorkshopMark /></a></div><NewsCards limit={3} /></section>
