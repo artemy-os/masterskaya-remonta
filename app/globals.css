@@ -68,6 +68,32 @@ img {
   filter: none;
 }
 
+/* Keep the transparent padding of the original logo outside the header link. */
+.site-header .brand {
+  width: 100%;
+  max-width: 280px;
+  min-width: 0;
+  aspect-ratio: 4.5;
+  overflow: hidden;
+  justify-content: center;
+}
+html .site-header .brand .brand-original {
+  width: 140%;
+  max-width: none;
+  flex: none;
+  transform: translateY(-2%);
+}
+.hero .hero-accessible-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
 .nav {
   display: flex;
   justify-content: center;
@@ -1081,7 +1107,7 @@ footer > span {
 .language-switch a:focus-visible { outline:2px solid white; outline-offset:3px; }
 @media (min-width:761px) {
   html[lang="en"] .site-header { grid-template-columns:minmax(120px,200px) minmax(0,1fr) auto; gap:16px; }
-  html[lang="en"] .site-header .brand-original { width:min(100%,200px); }
+
   html[lang="en"] .site-header .nav { gap:clamp(8px,1.4vw,22px); flex-wrap:wrap; }
 }
 @media (min-width:761px) and (max-width:1250px) { .site-header { grid-template-columns:200px minmax(0,1fr) auto; gap:14px; } .site-header .nav { flex-wrap:wrap; } }

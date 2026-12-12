@@ -142,7 +142,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow light">PRECISION · RELIABILITY · COMFORT</p>
-          <h1>Creating spaces<br />for comfortable living</h1>
+          <h1 className="hero-accessible-title">Masterskaya Remonta — Renovation and Interior Finishing</h1>
           <p className="hero-copy">
             We plan each renovation around a clear brief, practical solutions and quality checks, so you know what to expect.
           </p>

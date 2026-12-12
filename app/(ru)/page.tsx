@@ -142,7 +142,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow light">ТОЧНОСТЬ · НАДЁЖНОСТЬ · КОМФОРТ</p>
-          <h1>Создание пространства<br />для вашего комфорта</h1>
+          <h1 className="hero-accessible-title">Мастерская ремонта — ремонт и отделка помещений</h1>
           <p className="hero-copy">
             Продумываем ремонт как точную формулу: задача, решение, контроль и
             предсказуемый результат.
