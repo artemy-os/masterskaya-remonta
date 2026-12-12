@@ -133,7 +133,7 @@ export default function Home() {
         <img src={assetPath("/images/hero-interior-clean.webp")} fetchPriority="high" alt="Contemporary living room interior" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow light">PRECISION · RELIABILITY · COMFORT</p>
+          <p className="eyebrow light">PRECISION · RELIABILITY · RESULTS</p>
           <h1 className="hero-accessible-title">Masterskaya Remonta — Renovation and Interior Finishing</h1>
           <p className="hero-copy">
             We plan each renovation around a clear brief, practical solutions and quality checks, so you know what to expect.

@@ -133,7 +133,7 @@ export default function Home() {
         <img src={assetPath("/images/hero-interior-clean.webp")} fetchPriority="high" alt="Современный интерьер гостиной" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow light">ТОЧНОСТЬ · НАДЁЖНОСТЬ · КОМФОРТ</p>
+          <p className="eyebrow light">ТОЧНОСТЬ · НАДЁЖНОСТЬ · РЕЗУЛЬТАТ</p>
           <h1 className="hero-accessible-title">Мастерская ремонта — ремонт и отделка помещений</h1>
           <p className="hero-copy">
             Продумываем ремонт как точную формулу: задача, решение, контроль и
