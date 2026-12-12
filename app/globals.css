@@ -76,6 +76,14 @@ img {
   aspect-ratio: 4.5;
   overflow: hidden;
   justify-content: center;
+  filter: drop-shadow(.45px 0 #f1d69b) drop-shadow(0 .4px #f1d69b);
+}
+.site-header .brand-gold {
+  aspect-ratio: 3;
+  background: #f1d69b;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
 }
 html .site-header .brand .brand-original {
   width: 140%;

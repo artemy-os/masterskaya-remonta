@@ -105,7 +105,11 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Мастерская ремонта — на главную">
-          <BrandLogo />
+          <span
+            className="brand-original brand-gold"
+            aria-hidden="true"
+            style={{ maskImage: `url("${assetPath("/images/logo-approved-horizontal.png")}")` }}
+          />
         </a>
 
         <button
