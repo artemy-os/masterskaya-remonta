@@ -13,29 +13,6 @@ function assetPath(path: string) {
   return `${basePath}${path}`;
 }
 
-const services = [
-  {
-    number: "01",
-    title: "Apartment renovation",
-    text: "From demolition and building systems to final finishes.",
-  },
-  {
-    number: "02",
-    title: "House and cottage renovation",
-    text: "Interior renovation tailored to your country house.",
-  },
-  {
-    number: "03",
-    title: "Design and planning",
-    text: "Space planning, construction drawings and interior design.",
-  },
-  {
-    number: "04",
-    title: "Procurement and site management",
-    text: "We coordinate materials, trades and quality control.",
-  },
-];
-
 const processSteps = [
   ["01", "Project consultation", "We agree on your goals, scope and expectations."],
   ["02", "Estimate", "We set out the scope and provide a clear estimate."],
@@ -151,14 +128,13 @@ export default function Home() {
 
         <nav className={menuOpen ? "nav open" : "nav"} aria-label="Main navigation">
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
           <a href="#work-types" onClick={() => setMenuOpen(false)}>Scope of work</a>
           <a href="#projects" onClick={() => setMenuOpen(false)}>Delivery</a>
           <a href="#process" onClick={() => setMenuOpen(false)}>Process</a>
           <a href={assetPath("/en/news/")}>Blog</a>
         </nav>
 
-        <div className="header-actions"><a className="header-cta" href="#services">Our services</a><LanguageSwitch english /></div>
+        <div className="header-actions"><a className="header-cta" href="#work-types">Our services</a><LanguageSwitch english /></div>
       </header>
 
       <section className="hero" id="top">
@@ -171,7 +147,7 @@ export default function Home() {
             We plan each renovation around a clear brief, practical solutions and quality checks, so you know what to expect.
           </p>
           <div className="hero-actions">
-            <a className="button button-light" href="#services">Our services</a>
+            <a className="button button-light" href="#work-types">Our services</a>
             <div className="hero-links">
               <a className="text-link light-link" href="#process">How it works <span>↓</span></a>
               <a className="text-link light-link" href={assetPath("/en/news/")}>Blog</a>
@@ -195,23 +171,6 @@ export default function Home() {
           <p>
             We take on renovations of any complexity and stay involved at every stage, from the first measurements to handover.
           </p>
-        </div>
-      </section>
-
-      <section className="section services" id="services">
-        <div className="section-heading">
-          <p className="eyebrow">SERVICES</p>
-          <h2>One contractor.<br />The whole job.</h2>
-        </div>
-        <div className="service-list">
-          {services.map((service) => (
-            <article className="service-row" key={service.number}>
-              <span>{service.number}</span>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <i aria-hidden="true"><svg viewBox="0 0 270 210" width="1em" height="1em" style={{display:"block"}}><path fill="currentColor" d="M0 70h52v96h218v44H0zM78 0h52v146H78z"/><path fill="#B29370" d="M198 18h72v72h-72z"/></svg></i>
-            </article>
-          ))}
         </div>
       </section>
 
@@ -344,7 +303,7 @@ export default function Home() {
         </a>
         <p>Creating spaces for comfortable living.</p>
         <div>
-          <a href="#services">Services</a>
+          <a href="#work-types">Scope of work</a>
           <a href="#projects">Projects</a>
           <a href={assetPath("/en/news/")}>Building & Renovation 👷</a>
         </div>
