@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#f1ede5"/>
+<path d="M225 90V360H585Z" fill="#fffdf8" stroke="#262622" stroke-width="5"/>
+<path d="M225 330H255V360" fill="none" stroke="#856649" stroke-width="4"/>
+<g fill="#262622" font-size="32" font-family="sans-serif" text-anchor="middle">
+<text x="155" y="235">60 см</text><text x="405" y="409">80 см</text><text x="445" y="211">100 см</text>
+</g></svg>
