@@ -83,11 +83,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Masterskaya Remonta — Home">
-          <span
-            className="brand-original brand-gold"
-            aria-hidden="true"
-            style={{ maskImage: `url("${assetPath("/images/logo-approved-horizontal.png")}")` }}
-          />
+          <img className="brand-original" src={assetPath("/images/logo-workshop-dark.svg")} alt="" />
         </a>
 
         <button
