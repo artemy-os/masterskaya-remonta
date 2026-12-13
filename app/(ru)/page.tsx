@@ -83,7 +83,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Мастерская ремонта — на главную">
-          <img className="brand-original" src={assetPath("/images/logo-workshop-dark.svg")} alt="" />
+          <img className="brand-original" src={assetPath("/images/logo-workshop-main.svg")} alt="" />
         </a>
 
         <button
@@ -219,7 +219,7 @@ export default function Home() {
         <a className="brand footer-brand" href="#top" aria-label="Мастерская ремонта — наверх">
           <BrandLogo />
         </a>
-        <p>Создаём пространство для вашего комфорта.</p>
+        <p>Точность. Надёжность. Результат.</p>
         <div>
           <a href="#work-types">Виды работ</a>
           <a href="#projects">Проекты</a>
