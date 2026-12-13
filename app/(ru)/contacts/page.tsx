@@ -16,7 +16,7 @@ export default function ContactsPage() {
       <p className="contacts-phone">8 (999) 888-89-69</p>
       <p>Для связи предпочтительно писать в мессенджерах.</p>
       <ContactMessengers />
-      <p>Понедельник–четверг, 10:00–18:00 по Москве</p>
+      <p>10:00–18:00 по Москве</p>
       <a className="project-detail-back" href={basePath + "/en/contacts/"} hrefLang="en">English</a>
     </div>
   </main>;
