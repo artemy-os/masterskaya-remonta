@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500"><rect width="640" height="500" fill="#f2efe9"/><defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="155%" color-interpolation-filters="sRGB"><feDropShadow dx="10" dy="14" stdDeviation="10" flood-color="#443c31" flood-opacity=".23"/></filter><linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#faf8f3"/><stop offset="1" stop-color="#c9bdab"/></linearGradient></defs><g filter="url(#shadow)"><g transform="translate(6 8)"><g fill="none" stroke="#8a7965" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M180 280l110-110 75 75-110 110zm125-95 120 120m-40-160 50 50m-240 190 60 0m150-30 70 0"/></g></g><g fill="none" stroke="#343430" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path fill="url(#surface)" d="M180 280l110-110 75 75-110 110zm125-95 120 120m-40-160 50 50m-240 190 60 0m150-30 70 0"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500">
+<rect width="640" height="500" fill="#f2efe9"/>
+<defs>
+<filter id="shadow" x="-25%" y="-25%" width="150%" height="155%" color-interpolation-filters="sRGB">
+<feDropShadow dx="10" dy="14" stdDeviation="10" flood-color="#443c31" flood-opacity=".23"/>
+</filter>
+<linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox">
+<stop stop-color="#faf8f3"/>
+<stop offset="1" stop-color="#c9bdab"/>
+</linearGradient>
+<g id="icon" stroke="#343430" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="#faf8f3">
+  <!-- Broken masonry -->
+  <path fill="#ebe7df" d="M92 416V216H141L148 242L169 248L176 271L197 275L222 293L227 315L253 324L259 350L272 361V416Z"/>
+  <path fill="none" stroke-width="6" d="M92 251H169M92 292H220M92 333H254M92 374H272M138 292V333M218 292V333M178 333V374M138 374V416M218 374V416"/>
+  <path d="M283 416L294 385L316 374L337 393L330 416Z"/>
+  <path d="M249 416V401L270 384L293 398V416Z"/>
+  <path fill="#343430" stroke="none" d="M190 193L143 174L153 159ZM201 181L176 133L193 128ZM182 205L151 214V201Z"/>
+  <!-- Boots, trousers and jacket -->
+  <path fill="url(#surface)" d="M437 266L508 262L511 329L545 389H501L472 341L466 314L429 349L417 389H372L389 328Z"/>
+  <path d="M416 389V418H350Q349 389 375 389ZM544 389V418H480Q479 389 503 389Z"/>
+  <path d="M325 235L351 214L382 198L418 166Q428 156 454 156Q492 145 499 181L511 266Q470 276 422 268L416 211L397 229L350 259Z"/>
+  <!-- Hammer and grip -->
+  <path fill="#d2bda0" d="M254 208L394 262L386 282L246 228Z"/>
+  <rect x="208" y="169" width="46" height="86" rx="5" transform="rotate(26 231 212)" fill="url(#surface)"/>
+  <circle cx="337" cy="256" r="21"/>
+  <circle cx="377" cy="270" r="21"/>
+  <path d="M480 204L458 237L402 277L383 248L430 214L453 171"/>
+  <!-- Hard hat -->
+  <circle cx="432" cy="126" r="39"/>
+  <g transform="rotate(-9 432 121)">
+    <path d="M380 122Q380 110 390 110A42 42 0 0 1 474 110Q484 110 484 122Z"/>
+    <path fill="none" stroke-width="6" d="M420 71V98M444 71V98"/>
+  </g>
+</g>
+</defs>
+<g filter="url(#shadow)">
+  <use href="#icon" transform="translate(6 8)" opacity=".42" style="filter:brightness(.58) sepia(.6)"/>
+  <use href="#icon"/>
+</g>
+</svg>
