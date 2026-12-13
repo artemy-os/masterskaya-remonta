@@ -28,15 +28,6 @@ const completedProjects: (Omit<(typeof currentProjects)[number], "image"> & { im
     className: "",
   },
   {
-    slug: "luna",
-    category: "ЗАВЕРШЁН",
-    title: "БЦ АРМА — бьюти-бутик «ЛУНА»",
-    description: "Косметический ремонт коммерческого помещения рядом с метро «Курская».",
-    image: "/images/luna/interior.jpg",
-    alt: "Интерьер бьюти-бутика ЛУНА в БЦ АРМА",
-    className: "",
-  },
-  {
     slug: "bessovestno-talantlivy",
     category: "ЗАВЕРШЁН · 2019",
     title: "Университет «Бессовестно Талантливый» — БЦ Арма",

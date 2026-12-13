@@ -28,15 +28,6 @@ const completedProjects: (Omit<(typeof currentProjects)[number], "image"> & { im
     className: "",
   },
   {
-    slug: "luna",
-    category: "COMPLETED",
-    title: "LUNA Beauty Boutique — ARMA Business Center",
-    description: "Refurbishment of a commercial space near Kurskaya metro station.",
-    image: "/images/luna/interior.jpg",
-    alt: "LUNA Beauty Boutique interior at ARMA",
-    className: "",
-  },
-  {
     slug: "bessovestno-talantlivy",
     category: "COMPLETED · 2019",
     title: "Bessovestno Talantlivy University — ARMA Business Center",
