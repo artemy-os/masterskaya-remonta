@@ -13,28 +13,6 @@ function assetPath(path: string) {
   return `${basePath}${path}`;
 }
 
-const clients = [
-  {
-    "name": "Authentica",
-    "logo": "/images/clients/authentica.jpeg",
-    "href": "https://www.authentica.ru"
-  },
-  {
-    "name": "На свежую голову",
-    "logo": "/images/clients/na-svezhuyu-golovu.jpeg",
-    "href": "https://nasvezhuyugolovu.ru/"
-  },
-  {
-    "name": "Goga Nikabadze",
-    "logo": "/images/clients/goga-nikabadze.jpeg",
-    "href": "https://goga-nikabadze.com/ru/photo-stories"
-  },
-  { name: "Аэротовары", logo: "/images/clients/aerotovary.jpeg", href: "https://aerotovary.ru/" },
-  { name: "ASAP Production", logo: "/images/clients/asap-production.jpeg", href: "https://asapproduction.tv/" },
-  { name: "BIZMONT", logo: "/images/clients/bizmont.jpeg", href: "https://bizmont.ru/" }
-];
-
-
 const currentProjects: { slug: string; category: string; title: string; description: string; image?: string; alt: string; className: string }[] = [
 
 ];
@@ -255,25 +233,6 @@ export default function Home() {
             <strong>Москва и Московская область</strong>
           </div>
         </div>
-      </section>
-
-      <section className="section" id="clients" aria-labelledby="clients-title">
-        <div className="section-heading">
-          <h2 id="clients-title">Наши клиенты</h2>
-        </div>
-        {clients.length ? (
-          <ul style={{ display: "flex", flexWrap: "wrap", gap: "clamp(8px, 2vw, 24px)", padding: 0, margin: 0, listStyle: "none" }}>
-            {clients.map(({ name, logo, href }) => (
-              <li key={name}>
-                <a href={href} aria-label={name} title={name} style={{ display: "grid", placeItems: "center", width: "clamp(52px, 17vw, 112px)", height: "52px" }}>
-                  {logo ? <img src={assetPath(logo)} alt="" loading="lazy" style={{ width: "100%", height: "44px", objectFit: "contain" }} /> : name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>Здесь появятся компании, для которых мы выполняли работы.</p>
-        )}
       </section>
 
       <footer>
