@@ -216,7 +216,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <p style={{ marginTop: "40px", paddingTop: "28px", borderTop: "1px solid #d7d7d3", maxWidth: "850px", color: "#555", fontSize: "20px", fontWeight: 700, lineHeight: 1.6 }}>We provide ongoing maintenance and technical support for our clients’ spaces.</p>
       </section>
 
       <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">THE WORKSHOP BLOG</p><JournalTitle level="h2" english /></div><a className="news-read" href={assetPath("/en/news/")}>All articles <WorkshopMark /></a></div><NewsCards limit={3} /></section>

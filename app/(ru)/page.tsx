@@ -215,7 +215,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <p style={{ marginTop: "40px", paddingTop: "28px", borderTop: "1px solid #d7d7d3", maxWidth: "850px", color: "#555", fontSize: "20px", fontWeight: 700, lineHeight: 1.6 }}>Мастерская ремонта непрерывно осуществляет сервисное и техническое обслуживание пространства своих клиентов.</p>
       </section>
 
       <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">ЖУРНАЛ МАСТЕРСКОЙ</p><JournalTitle level="h2" /></div><a className="news-read" href={assetPath("/news/")}>Все публикации <WorkshopMark /></a></div><NewsCards limit={3} /></section>
