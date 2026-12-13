@@ -83,7 +83,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Masterskaya Remonta — Home">
-          <img className="brand-original" src={assetPath("/images/logo-workshop-main.svg")} alt="" />
+          <img className="brand-original" src={assetPath("/images/logo-workshop-wordmark.svg")} alt="" />
         </a>
 
         <button
