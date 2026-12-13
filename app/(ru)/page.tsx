@@ -219,21 +219,6 @@ export default function Home() {
 
       <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">ЖУРНАЛ МАСТЕРСКОЙ</p><JournalTitle level="h2" /></div><a className="news-read" href={assetPath("/news/")}>Все публикации <WorkshopMark /></a></div><NewsCards limit={3} /></section>
 
-      <section className="estimate" aria-labelledby="consultation-title">
-        <div className="estimate-intro">
-          <p className="eyebrow">ПЛАНИРОВАНИЕ РЕМОНТА</p>
-          <h2 id="consultation-title">Продуманный подход<br />к каждому объекту</h2>
-          <p>
-            На сайте временно не принимаются заявки и не собираются персональные
-            данные. Информация об услугах обновляется.
-          </p>
-          <div className="contact-note">
-            <span>ГЕОГРАФИЯ РАБОТ</span>
-            <strong>Москва и Московская область</strong>
-          </div>
-        </div>
-      </section>
-
       <footer>
         <a className="brand footer-brand" href="#top" aria-label="Мастерская ремонта — наверх">
           <BrandLogo />

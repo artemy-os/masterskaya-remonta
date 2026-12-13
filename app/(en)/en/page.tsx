@@ -220,20 +220,6 @@ export default function Home() {
 
       <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">THE WORKSHOP BLOG</p><JournalTitle level="h2" english /></div><a className="news-read" href={assetPath("/en/news/")}>All articles <WorkshopMark /></a></div><NewsCards limit={3} /></section>
 
-      <section className="estimate" aria-labelledby="consultation-title">
-        <div className="estimate-intro">
-          <p className="eyebrow">PLANNING A RENOVATION</p>
-          <h2 id="consultation-title">A considered approach<br />to every project</h2>
-          <p>
-            We are updating our service information. The website is currently not accepting enquiries or collecting personal data.
-          </p>
-          <div className="contact-note">
-            <span>SERVICE AREA</span>
-            <strong>Moscow and the Moscow Region</strong>
-          </div>
-        </div>
-      </section>
-
       <footer>
         <a className="brand footer-brand" href="#top" aria-label="Masterskaya Remonta — Back to top">
           <BrandLogo />
