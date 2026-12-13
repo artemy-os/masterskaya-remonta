@@ -6,18 +6,19 @@ export const metadata = { formatDetection: { telephone: false }, title: "Contact
 export default function ContactsPage() {
   return <main className="project-detail contacts-page">
     <header className="project-detail-header">
-      <a href={basePath + "/en/"} aria-label="Home"><img src={basePath + "/images/logo-approved-horizontal.png"} alt="Мастерская ремонта" /></a>
+      <a href={basePath + "/en/"} aria-label="Home"><img src={basePath + "/images/logo-workshop-wordmark.svg"} alt="Мастерская ремонта" /></a>
       <a href={basePath + "/en/"}>Home</a>
     </header>
     <div className="project-detail-body">
-      <p className="project-detail-eyebrow">RENOVATION WORKSHOP</p>
-      <h1>Contacts</h1>
-      <p className="project-detail-eyebrow">Phone</p>
-      <p className="contacts-phone">8 (999) 888-89-69</p>
-      <p>Messaging apps are the preferred way to reach us.</p>
+      <section className="contacts-card" aria-labelledby="contacts-title">
+      <p className="contacts-brand">RENOVATION WORKSHOP</p>
+      <p className="contacts-motto">PRECISION · RELIABILITY · RESULTS</p>
+      <h1 id="contacts-title">Contacts</h1>
+      <p className="contacts-phone">+7 (977) 884‑22‑48</p>
       <ContactMessengers />
       <p>10:00–18:00 (Moscow time)</p>
       <a className="project-detail-back" href={basePath + "/contacts/"} hrefLang="ru">Русский</a>
+      </section>
     </div>
   </main>;
 }

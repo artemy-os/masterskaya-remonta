@@ -1141,3 +1141,13 @@ details[open] > .journal-archive-month { text-decoration:underline; text-underli
   align-items: center;
   margin: 12px 0 20px;
 }
+
+.contacts-page { background: #080808; color: #e4e0d9; }
+.contacts-page .project-detail-header { background: #080808; color: #f1d69b; border-color: #3a3228; }
+.contacts-page .project-detail-header img { aspect-ratio: 25 / 6; object-fit: contain; }
+.contacts-page .contacts-card { max-width: 760px; margin: auto; padding: clamp(24px, 6vw, 56px) clamp(12px, 5vw, 48px); border-radius: 24px; background: #171717; text-align: center; }
+.contacts-card .contacts-brand { color: #e1bf81; font-size: clamp(1.05rem, 3.7vw, 2rem); font-weight: 650; }
+.contacts-card .contacts-motto { color: #bdb8ae; font-size: clamp(.85rem, 2.8vw, 1.15rem); }
+.contacts-page .contacts-card .contacts-phone { color: #e1bf81; font-size: clamp(1.3rem, 6vw, 3.8rem); margin: 24px 0 16px; }
+.contacts-page .contacts-card .contacts-messengers { justify-content: center; }
+.contacts-card .project-detail-back { color: #f1d69b; }
