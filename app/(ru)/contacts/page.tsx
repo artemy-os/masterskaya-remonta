@@ -1,5 +1,3 @@
-import ContactMessengers from "../../ContactMessengers";
-
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const metadata = { formatDetection: { telephone: false }, title: "Контакты — МАСТЕРСКАЯ РЕМОНТА", alternates: { canonical: "https://master-rem.com/contacts/", languages: { ru: "https://master-rem.com/contacts/", en: "https://master-rem.com/en/contacts/" } } };
 
@@ -15,8 +13,6 @@ export default function ContactsPage() {
       <p className="contacts-motto">ТОЧНОСТЬ · НАДЁЖНОСТЬ · РЕЗУЛЬТАТ</p>
       <h1 id="contacts-title">Контакты</h1>
       <p className="contacts-phone">+7 (977) 884‑22‑48</p>
-      <ContactMessengers />
-      <p>10:00–18:00 по Москве</p>
       <a className="project-detail-back" href={basePath + "/en/contacts/"} hrefLang="en">English</a>
       </section>
     </div>
