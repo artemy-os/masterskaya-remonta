@@ -106,6 +106,7 @@ jobs:
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
 
+  # The REG.RU fallback checks the push run and this job by name.
   publish-reg:
     name: Publish to REG.RU
     needs: build
