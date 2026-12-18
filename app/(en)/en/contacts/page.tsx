@@ -13,6 +13,7 @@ export default function ContactsPage() {
       <p className="contacts-motto">PRECISION · RELIABILITY · RESULTS</p>
       <h1 id="contacts-title">Contacts</h1>
       <p className="contacts-phone">+7 (977) 884‑22‑48</p>
+      <p>Mon–Fri, 10:00–18:00 Moscow time</p>
       <a className="project-detail-back" href={basePath + "/contacts/"} hrefLang="ru">Русский</a>
       </section>
     </div>
