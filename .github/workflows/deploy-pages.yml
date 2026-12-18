@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -39,6 +39,60 @@ jobs:
         env:
           PAGES_BASE_PATH: ""
           NEXT_PUBLIC_BASE_PATH: ""
+
+
+      - name: Publish successful build to REG.RU
+        if: github.ref == 'refs/heads/main' && vars.REGRU_DEPLOY_ENABLED == 'true'
+        env:
+          DEPLOY_HOST: server282.hosting.reg.ru
+          DEPLOY_USER: u3679585
+          DEPLOY_ROOT: ${{ vars.REGRU_DEPLOY_ROOT }}
+          DEPLOY_KEY: ${{ secrets.REGRU_SSH_PRIVATE_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.REGRU_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_KEY:?Missing REG.RU SSH deployment key}"
+          : "${DEPLOY_KNOWN_HOSTS:?Missing verified REG.RU server host key}"
+          [[ "$DEPLOY_ROOT" =~ ^/[a-zA-Z0-9._/-]+$ && "$DEPLOY_ROOT" != *..* && "$DEPLOY_ROOT" == */master-rem.com ]]
+          test -s out/index.html
+          test -s out/contacts/index.html
+          test -s out/en/contacts/index.html
+          test -s out/news/index.html
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+          unset DEPLOY_KEY DEPLOY_KNOWN_HOSTS
+
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          export RSYNC_RSH="ssh -i $ssh_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$ssh_dir/known_hosts"
+          $RSYNC_RSH "$target" bash -s -- "$DEPLOY_ROOT" <<'REMOTE'
+          set -euo pipefail
+          root=$1
+          test -d "$root"
+          test -w "$root"
+          test -s "$root/index.html"
+          test -s "$root/contacts/index.html"
+          test -s "$root/en/contacts/index.html"
+          command -v rsync >/dev/null
+          umask 077
+          backup=$(mktemp "$HOME/.master-rem-backup.XXXXXXXX")
+          if ! tar -czf "$backup" -C "$root" .; then
+            rm -f "$backup"
+            exit 1
+          fi
+          printf 'Backup: %s\n' "$backup"
+          REMOTE
+
+          # Preserve host-managed files and previously published assets.
+          rsync -rt --delay-updates --exclude='/.well-known/' --exclude='/.htaccess' \
+            out/ "$target:$DEPLOY_ROOT/"
+          for page in / /contacts/ /en/contacts/ /news/; do
+            curl -fsSL --retry 2 --max-time 20 "https://master-rem.com$page" >/dev/null
+          done
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
