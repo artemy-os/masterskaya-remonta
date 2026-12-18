@@ -4,26 +4,32 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      reg_dry_run:
+        description: Preview REG.RU changes without writing files
+        type: boolean
+        default: true
 
-permissions:
-  actions: read
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.artifact-name.outputs.value }}
     steps:
       - name: Get source
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -40,73 +46,38 @@ jobs:
           PAGES_BASE_PATH: ""
           NEXT_PUBLIC_BASE_PATH: ""
 
-
-      - name: Publish successful build to REG.RU
-        if: github.ref == 'refs/heads/main' && vars.REGRU_DEPLOY_ENABLED == 'true'
-        env:
-          DEPLOY_HOST: server282.hosting.reg.ru
-          DEPLOY_USER: u3679585
-          DEPLOY_ROOT: ${{ vars.REGRU_DEPLOY_ROOT }}
-          DEPLOY_KEY: ${{ secrets.REGRU_SSH_PRIVATE_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.REGRU_SSH_KNOWN_HOSTS }}
+      - name: Check static export
         run: |
           set -euo pipefail
-          : "${DEPLOY_KEY:?Missing REG.RU SSH deployment key}"
-          : "${DEPLOY_KNOWN_HOSTS:?Missing verified REG.RU server host key}"
-          [[ "$DEPLOY_ROOT" =~ ^/[a-zA-Z0-9._/-]+$ && "$DEPLOY_ROOT" != *..* && "$DEPLOY_ROOT" == */master-rem.com ]]
-          test -s out/index.html
-          test -s out/contacts/index.html
-          test -s out/en/contacts/index.html
-          test -s out/news/index.html
-
-          ssh_dir=$(mktemp -d)
-          trap 'rm -rf "$ssh_dir"' EXIT
-          chmod 700 "$ssh_dir"
-          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/key"
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
-          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
-          unset DEPLOY_KEY DEPLOY_KNOWN_HOSTS
-
-          target="$DEPLOY_USER@$DEPLOY_HOST"
-          export RSYNC_RSH="ssh -i $ssh_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$ssh_dir/known_hosts"
-          $RSYNC_RSH "$target" bash -s -- "$DEPLOY_ROOT" <<'REMOTE'
-          set -euo pipefail
-          root=$1
-          test -d "$root"
-          test -w "$root"
-          test -s "$root/index.html"
-          test -s "$root/contacts/index.html"
-          test -s "$root/en/contacts/index.html"
-          command -v rsync >/dev/null
-          umask 077
-          backup=$(mktemp "$HOME/.master-rem-backup.XXXXXXXX")
-          if ! tar -czf "$backup" -C "$root" .; then
-            rm -f "$backup"
+          for file in index.html contacts/index.html en/contacts/index.html news/index.html en/news/index.html sitemap.xml; do
+            test -s "out/$file"
+          done
+          if [[ -n "$(find out -type l -print -quit)" ]]; then
+            echo "::error::Static export contains a symbolic link"
             exit 1
           fi
-          printf 'Backup: %s\n' "$backup"
-          REMOTE
-
-          # Preserve host-managed files and previously published assets.
-          rsync -rt --delay-updates --exclude='/.well-known/' --exclude='/.htaccess' \
-            out/ "$target:$DEPLOY_ROOT/"
-          for page in / /contacts/ /en/contacts/ /news/; do
-            curl -fsSL --retry 2 --max-time 20 "https://master-rem.com$page" >/dev/null
-          done
+          if [[ -n "$(find out \( -iname '*privacy*' -o -iname '*politika-konfidentsialnosti*' -o -iname '*politika-obrabotki*' -o -iname '*personal-data*' \) -print -quit)" ]]; then
+            echo "::error::Static export contains a privacy or personal-data policy route"
+            exit 1
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Select artifact name
+        id: artifact-name
+        run: printf 'value=github-pages-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
           path: out
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.artifact-name.outputs.value }}
 
       - name: Wait for Pages artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          PAGES_ARTIFACT_NAME: ${{ steps.artifact-name.outputs.value }}
         run: |
           for i in $(seq 1 30); do
             count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT_NAME" --jq '[.artifacts[] | select(.expired == false)] | length') || count=0
@@ -118,8 +89,123 @@ jobs:
           echo "::error::Pages artifact did not become available"
           exit 1
 
+  publish-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
+
+  publish-reg:
+    name: Publish to REG.RU
+    needs: build
+    if: >-
+      github.repository == 'artemy-os/masterskaya-remonta' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.reg_dry_run) ||
+      ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      vars.REG_DEPLOY_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Download the checked static export
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: site-artifact
+
+      - name: Check that the run still matches main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::error::A newer commit is on main. Run the workflow for the current main."
+            exit 1
+          fi
+
+      - name: Preview, back up and publish
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.reg_dry_run }}
+          REG_HOST: ${{ secrets.REG_HOST }}
+          REG_USER: ${{ secrets.REG_USER }}
+          REG_PORT: ${{ secrets.REG_PORT }}
+          REG_PATH: ${{ secrets.REG_PATH }}
+          REG_SSH_KEY: ${{ secrets.REG_SSH_KEY }}
+          REG_KNOWN_HOSTS: ${{ secrets.REG_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${REG_SSH_KEY:?Missing REG_SSH_KEY}"
+          : "${REG_KNOWN_HOSTS:?Missing REG_KNOWN_HOSTS}"
+          [[ "$REG_HOST" == server282.hosting.reg.ru && "$REG_USER" == u3679585 &&
+             "$REG_PORT" == 22 && "$REG_PATH" == /var/www/u3679585/data/www/master-rem.com ]]
+
+          mkdir site
+          tar -xf site-artifact/artifact.tar -C site --no-same-owner --no-same-permissions
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -f -- "$ssh_dir/key" "$ssh_dir/known_hosts" "$ssh_dir/response"; rmdir -- "$ssh_dir"' EXIT
+          printf '%s\n' "$REG_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$REG_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          unset REG_SSH_KEY REG_KNOWN_HOSTS
+
+          target="$REG_USER@$REG_HOST"
+          ssh_options=(-F /dev/null -i "$ssh_dir/key" -p "$REG_PORT"
+            -o IdentityAgent=none -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=20)
+          printf -v RSYNC_RSH '%q ' ssh "${ssh_options[@]}"
+          export RSYNC_RSH
+          sync_options=(-rt --checksum --delay-updates --omit-dir-times
+            --exclude='/.well-known/' --exclude='/.htaccess')
+          rsync "${sync_options[@]}" --dry-run --stats site/ "$target:$REG_PATH/"
+          if [[ "$DRY_RUN" == true ]]; then
+            exit 0
+          fi
+
+          ssh "${ssh_options[@]}" "$target" bash -s -- "$REG_PATH" <<'REMOTE'
+          set -euo pipefail
+          root=$1
+          test "$(cd "$root" && pwd -P)" = "$root"
+          test -w "$root"
+          test -s "$root/index.html"
+          umask 077
+          backups="$HOME/master-rem-action-backups"
+          install -d -m 700 -- "$backups"
+          backup=$(mktemp "$backups/.previous.XXXXXXXX")
+          trap 'rm -f -- "$backup"' EXIT
+          tar -czf "$backup" -C "$root" .
+          tar -tzf "$backup" >/dev/null
+          mv -f -- "$backup" "$backups/previous.tar.gz"
+          printf 'Verified rollback archive: previous.tar.gz\n'
+          REMOTE
+
+          rsync "${sync_options[@]}" --stats site/ "$target:$REG_PATH/"
+          for host in master-rem.com www.master-rem.com; do
+            for path in / /contacts/ /en/contacts/ /news/ /en/news/ /sitemap.xml; do
+              file=${path#/}
+              if [[ "$path" == */ ]]; then
+                file+="index.html"
+              fi
+              curl -fsSL --retry 2 --max-time 25 -H 'Cache-Control: no-cache' \
+                "https://$host$path?deploy=$GITHUB_SHA" -o "$ssh_dir/response"
+              if ! cmp -s "site/$file" "$ssh_dir/response"; then
+                echo "::error::Published content differs from the checked export at $host$path"
+                exit 1
+              fi
+              printf 'Verified HTTPS and content: %s%s\n' "$host" "$path"
+            done
+          done
