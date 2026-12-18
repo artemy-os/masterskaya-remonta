@@ -176,6 +176,15 @@ jobs:
             exit 0
           fi
 
+          # The REG.RU cron publisher takes the same lock before touching the site.
+          coproc REG_LOCK {
+            ssh "${ssh_options[@]}" "$target" \
+              "flock -w 120 /var/www/u3679585/data/master-rem-auto/deploy.lock bash -c 'printf \"LOCKED\\n\"; read -r -t 600 done'"
+          }
+          lock_pid=$REG_LOCK_PID
+          read -r -t 135 -u "${REG_LOCK[0]}" lock_status
+          [[ "$lock_status" == LOCKED ]]
+
           ssh "${ssh_options[@]}" "$target" bash -s -- "$REG_PATH" <<'REMOTE'
           set -euo pipefail
           root=$1
@@ -209,3 +218,18 @@ jobs:
               printf 'Verified HTTPS and content: %s%s\n' "$host" "$path"
             done
           done
+
+          # Record the checked SHA so the fallback publisher can skip this release.
+          ssh "${ssh_options[@]}" "$target" bash -s -- "$GITHUB_SHA" <<'REMOTE'
+          set -euo pipefail
+          sha=$1
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          umask 077
+          base=/var/www/u3679585/data/master-rem-auto
+          marker=$(mktemp "$base/.deployed-sha.XXXXXXXX")
+          trap 'rm -f -- "$marker"' EXIT
+          printf '%s\n' "$sha" > "$marker"
+          mv -f -- "$marker" "$base/deployed-sha"
+          REMOTE
+          printf 'done\n' >&"${REG_LOCK[1]}"
+          wait "$lock_pid"
