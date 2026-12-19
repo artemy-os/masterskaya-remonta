@@ -92,7 +92,7 @@ export default function Home() {
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#work-types" onClick={() => setMenuOpen(false)}>Scope of work</a>
           <a href="#projects" onClick={() => setMenuOpen(false)}>Delivery</a>
-          <a href={assetPath("/en/news/")}>Blog</a>
+          <a href={assetPath("/en/news/")}>News</a>
         </nav>
 
         <div className="header-actions"><a className="header-cta" href="#work-types">Our services</a><LanguageSwitch english /></div>
@@ -110,7 +110,7 @@ export default function Home() {
           <div className="hero-actions">
             <a className="button button-light" href="#work-types">Our services</a>
             <div className="hero-links">
-              <a className="text-link light-link" href={assetPath("/en/news/")}>Blog</a>
+              <a className="text-link light-link" href={assetPath("/en/news/")}>News</a>
               <a className="text-link light-link" href="#projects">Projects</a>
               <a className="text-link light-link" href={assetPath("/en/contacts/")}>Contacts</a>
             </div>
@@ -205,7 +205,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">THE WORKSHOP BLOG</p><JournalTitle level="h2" english /></div><a className="news-read" href={assetPath("/en/news/")}>All articles <WorkshopMark /></a></div><NewsCards limit={3} /></section>
+      <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">WORKSHOP NEWS</p><JournalTitle level="h2" english /></div><a className="news-read" href={assetPath("/en/news/")}>All articles <WorkshopMark /></a></div><NewsCards limit={3} /></section>
 
       <footer>
         <a className="brand footer-brand" href="#top" aria-label="Masterskaya Remonta — Back to top">
@@ -215,7 +215,7 @@ export default function Home() {
         <div>
           <a href="#work-types">Scope of work</a>
           <a href="#projects">Projects</a>
-          <a href={assetPath("/en/news/")}>Building & Renovation 👷</a>
+          <a href={assetPath("/en/news/")}>News 👷</a>
         </div>
         <span>© 2026 Masterskaya Remonta</span>
       </footer>

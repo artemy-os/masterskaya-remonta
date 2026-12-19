@@ -5,8 +5,8 @@ export default function JournalTitle({ english = false, level = "h1" }: { englis
   const mascot = <img className="journal-mascot" src={basePath + "/images/worker_small.webp"} alt="" width={105} height={179} />;
   return (
     <Heading className={english ? "journal-title" : "journal-title journal-title-ru"}>
-      {english ? <>Building &amp;<br /> <span className="journal-title-word">Renovation{mascot}</span></> :
-        <><span className="journal-title-word journal-title-word-first">Строительные{mascot}</span><br /> будни</>}
+      {english ? <span className="journal-title-word">News{mascot}</span> :
+        <span className="journal-title-word journal-title-word-first">Новости{mascot}</span>}
     </Heading>
   );
 }

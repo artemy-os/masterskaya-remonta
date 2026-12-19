@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return <main className="journal-main">
     <div className="journal-intro">
-      <p className="eyebrow">THE WORKSHOP BLOG</p>
+      <p className="eyebrow">WORKSHOP NEWS</p>
       <JournalTitle english />
       <p>Materials, tools and practical ideas for creating comfortable spaces. We explain renovation through real examples.</p>
     </div>

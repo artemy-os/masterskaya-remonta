@@ -92,7 +92,7 @@ export default function Home() {
           <a href="#about" onClick={() => setMenuOpen(false)}>О компании</a>
           <a href="#work-types" onClick={() => setMenuOpen(false)}>Виды работ</a>
           <a href="#projects" onClick={() => setMenuOpen(false)}>Реализация</a>
-          <a href={assetPath("/news/")}>Журнал</a>
+          <a href={assetPath("/news/")}>Новости</a>
         </nav>
 
         <div className="header-actions"><a className="header-cta" href="#work-types">Наши услуги</a><LanguageSwitch /></div>
@@ -111,7 +111,7 @@ export default function Home() {
           <div className="hero-actions">
             <a className="button button-light" href="#work-types">Наши услуги</a>
             <div className="hero-links">
-              <a className="text-link light-link" href={assetPath("/news/")}>Блог</a>
+              <a className="text-link light-link" href={assetPath("/news/")}>Новости</a>
               <a className="text-link light-link" href="#projects">Проекты</a>
               <a className="text-link light-link" href={assetPath("/contacts/")}>Контакты</a>
             </div>
@@ -204,7 +204,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">ЖУРНАЛ МАСТЕРСКОЙ</p><JournalTitle level="h2" /></div><a className="news-read" href={assetPath("/news/")}>Все публикации <WorkshopMark /></a></div><NewsCards limit={3} /></section>
+      <section className="section news-home" id="news"><div className="news-section-heading"><div><p className="eyebrow">НОВОСТИ МАСТЕРСКОЙ</p><JournalTitle level="h2" /></div><a className="news-read" href={assetPath("/news/")}>Все публикации <WorkshopMark /></a></div><NewsCards limit={3} /></section>
 
       <footer>
         <a className="brand footer-brand" href="#top" aria-label="Мастерская ремонта — наверх">
@@ -214,7 +214,7 @@ export default function Home() {
         <div>
           <a href="#work-types">Виды работ</a>
           <a href="#projects">Проекты</a>
-          <a href={assetPath("/news/")}>Строительные будни 👷</a>
+          <a href={assetPath("/news/")}>Новости 👷</a>
         </div>
         <span>© 2026 Мастерская ремонта</span>
       </footer>
