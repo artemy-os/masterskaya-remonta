@@ -6,7 +6,7 @@ export default function JournalTitle({ english = false, level = "h1" }: { englis
   return (
     <Heading className={english ? "journal-title" : "journal-title journal-title-ru"}>
       {english ? <span className="journal-title-word">News{mascot}</span> :
-        <span className="journal-title-word journal-title-word-first">Новости{mascot}</span>}
+        <span className="journal-title-word journal-title-word-first">Новости Мастерской ремонта{mascot}</span>}
     </Heading>
   );
 }
