@@ -3,7 +3,7 @@ import WorkshopMark from "../WorkshopMark";
 
 import { useState } from "react";
 import LanguageSwitch from "../LanguageSwitch";
-import NewYearGreeting from "../NewYearGreeting";
+import NewYearGreeting, { NewYearDecorations } from "../NewYearGreeting";
 import JournalTitle from "../JournalTitle";
 import NewsCards from "./news/NewsCards";
 import { workTypes } from "./work-types/data";
@@ -102,7 +102,7 @@ export default function Home() {
       <section className="hero hero-new-year" id="top">
         <img src={assetPath("/images/hero-interior-clean.webp")} fetchPriority="high" alt="Современный интерьер гостиной" />
         <div className="hero-shade" />
-        <div className="new-year-sparkles" aria-hidden="true" />
+        <NewYearDecorations image={assetPath("/images/new-year-2027.webp")} />
         <div className="hero-content">
           <p className="eyebrow light">ТОЧНОСТЬ · НАДЁЖНОСТЬ · РЕЗУЛЬТАТ</p>
           <h1 className="hero-accessible-title">Мастерская ремонта — ремонт и отделка помещений</h1>
