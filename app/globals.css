@@ -1203,17 +1203,18 @@ footer > span {
 .journal-header nav a { display:inline-flex; align-items:center; min-height:44px; }
 .journal-header a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .journal-main { max-width:1240px; padding:64px 40px 90px; margin:auto; }
-.journal-intro { max-width:780px; margin-bottom:42px; }
+.journal-intro { margin-bottom:42px; }
+.journal-intro > p:last-child { max-width:780px; }
 .journal h1.journal-title { margin:14px 0 18px; }
 .news-section-heading > div { min-width:0; }
 .journal-title-tail {
   display:inline-flex;
-  align-items:flex-end;
+  align-items:flex-start;
   vertical-align:baseline;
   white-space:nowrap;
   max-width:100%;
 }
-.journal-title-tail > span { flex:none; }
+.journal-title-tail > span { flex:none; margin-top:.56em; }
 .journal-mascot {
   display:block;
   flex:none;
