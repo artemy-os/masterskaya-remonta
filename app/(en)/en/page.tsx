@@ -3,6 +3,7 @@ import WorkshopMark from "../../WorkshopMark";
 
 import { useState } from "react";
 import LanguageSwitch from "../../LanguageSwitch";
+import NewYearGreeting from "../../NewYearGreeting";
 import JournalTitle from "../../JournalTitle";
 import NewsCards from "./news/NewsCards";
 import { workTypes } from "./work-types/data";
@@ -72,7 +73,7 @@ export default function Home() {
 
   return (
     <main>
-      <header className="site-header">
+      <header className="site-header new-year-header">
         <a className="brand" href="#top" aria-label="Masterskaya Remonta — Home">
           <img className="brand-original" src={assetPath("/images/logo-workshop-wordmark.svg")} alt="" />
         </a>
@@ -98,15 +99,17 @@ export default function Home() {
         <div className="header-actions"><a className="header-cta" href="#work-types">Our services</a><LanguageSwitch english /></div>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero hero-new-year" id="top">
         <img src={assetPath("/images/hero-interior-clean.webp")} fetchPriority="high" alt="Contemporary living room interior" />
         <div className="hero-shade" />
+        <div className="new-year-sparkles" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow light">PRECISION · RELIABILITY · RESULTS</p>
           <h1 className="hero-accessible-title">Masterskaya Remonta — Renovation and Interior Finishing</h1>
           <p className="hero-copy">
             We plan each renovation around a clear brief, practical solutions and quality checks, so you know what to expect.
           </p>
+          <NewYearGreeting language="en" />
           <div className="hero-actions">
             <a className="button button-light" href="#work-types">Our services</a>
             <div className="hero-links">

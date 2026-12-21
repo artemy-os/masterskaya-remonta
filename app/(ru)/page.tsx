@@ -3,6 +3,7 @@ import WorkshopMark from "../WorkshopMark";
 
 import { useState } from "react";
 import LanguageSwitch from "../LanguageSwitch";
+import NewYearGreeting from "../NewYearGreeting";
 import JournalTitle from "../JournalTitle";
 import NewsCards from "./news/NewsCards";
 import { workTypes } from "./work-types/data";
@@ -72,7 +73,7 @@ export default function Home() {
 
   return (
     <main>
-      <header className="site-header">
+      <header className="site-header new-year-header">
         <a className="brand" href="#top" aria-label="Мастерская ремонта — на главную">
           <img className="brand-original" src={assetPath("/images/logo-workshop-wordmark.svg")} alt="" />
         </a>
@@ -98,9 +99,10 @@ export default function Home() {
         <div className="header-actions"><a className="header-cta" href="#work-types">Наши услуги</a><LanguageSwitch /></div>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero hero-new-year" id="top">
         <img src={assetPath("/images/hero-interior-clean.webp")} fetchPriority="high" alt="Современный интерьер гостиной" />
         <div className="hero-shade" />
+        <div className="new-year-sparkles" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow light">ТОЧНОСТЬ · НАДЁЖНОСТЬ · РЕЗУЛЬТАТ</p>
           <h1 className="hero-accessible-title">Мастерская ремонта — ремонт и отделка помещений</h1>
@@ -108,6 +110,7 @@ export default function Home() {
             Продумываем ремонт как точную формулу: задача, решение, контроль и
             предсказуемый результат.
           </p>
+          <NewYearGreeting language="ru" />
           <div className="hero-actions">
             <a className="button button-light" href="#work-types">Наши услуги</a>
             <div className="hero-links">

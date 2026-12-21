@@ -151,6 +151,108 @@ img {
   transform: translateY(-43%);
 }
 
+.site-header.new-year-header {
+  background: rgb(13 32 26 / 94%);
+  border-bottom-color: rgb(237 207 151 / 42%);
+}
+
+.hero.hero-new-year {
+  display: grid;
+  align-items: center;
+  min-height: max(750px, 100svh);
+  height: auto;
+  max-height: none;
+  padding: 138px 5vw 110px;
+  background: #10251e;
+}
+
+.hero-new-year > img {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-new-year .hero-shade {
+  background: linear-gradient(90deg, rgb(9 26 20 / 95%), rgb(9 26 20 / 87%) 32%, rgb(9 26 20 / 57%) 57%, rgb(9 26 20 / 20%) 100%);
+}
+
+.hero-new-year .hero-content {
+  position: relative;
+  inset: auto;
+  width: min(680px, 100%);
+  transform: none;
+}
+
+.hero-new-year .eyebrow,
+.hero-new-year .hero-copy {
+  margin-bottom: 20px;
+}
+
+.new-year-sparkles {
+  position: absolute;
+  inset: 100px 0 0 46%;
+  color: #ffe3ae;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 23%, #f8d7a4 0 2px, transparent 4px),
+    radial-gradient(circle at 60% 19%, #fff8e9 0 2px, transparent 4px),
+    radial-gradient(circle at 85% 13%, #ffe3ae 0 3px, transparent 5px),
+    radial-gradient(circle at 30% 52%, #ffebc5 0 2px, transparent 4px),
+    radial-gradient(circle at 92% 63%, #fff8e9 0 2px, transparent 4px),
+    radial-gradient(circle at 71% 75%, #f8d7a4 0 2px, transparent 4px),
+    radial-gradient(ellipse at 75% 30%, rgb(245 201 127 / 21%), transparent 58%);
+}
+
+.new-year-sparkles::before,
+.new-year-sparkles::after {
+  position: absolute;
+  content: "✧";
+  font-size: clamp(32px, 5vw, 72px);
+  line-height: 1;
+  text-shadow: 0 0 18px rgb(246 199 118 / 65%);
+}
+
+.new-year-sparkles::before { top: 21%; right: 24%; }
+.new-year-sparkles::after { top: 48%; right: 12%; font-size: clamp(20px, 2.8vw, 42px); }
+
+.new-year-greeting {
+  max-width: 600px;
+  margin: 0 0 26px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid rgb(237 207 151 / 48%);
+  border-inline-start: 3px solid #edcf97;
+  background: rgb(12 33 26 / 86%);
+  color: #f7f3e8;
+}
+
+.new-year-greeting h2 {
+  margin: 0 0 12px;
+  color: #ffe3ae;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.new-year-greeting p {
+  margin: 0;
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.5;
+}
+
+.new-year-greeting .new-year-break {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(237 207 151 / 36%);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .hero.hero-new-year { padding: 105px 22px 95px; }
+  .hero-new-year .hero-shade { background: linear-gradient(100deg, rgb(9 26 20 / 96%), rgb(9 26 20 / 67%)); }
+  .new-year-sparkles { inset: 82px 0 0 28%; opacity: .58; }
+}
+
 .eyebrow {
   margin: 0 0 28px;
   color: #676762;
